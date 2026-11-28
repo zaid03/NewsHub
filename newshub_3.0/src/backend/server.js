@@ -141,22 +141,14 @@ app.post('/api/pref', (req, res) => {
     console.log('Preferences route hit');
 
     try {
-        const { user_id, preferences } = req.body;
+        const {preferences } = req.body;
 
-        console.log('User ID:', user_id);
         console.log('Topics:', preferences);
 
         if (!preferences || (Array.isArray(preferences) && preferences.length === 0)) {
             return res.status(400).json({
                 success: false,
-                message: 'Sujets requis.'
-            });
-        }
-
-        if (!user_id) {
-            return res.status(400).json({
-                success: false,
-                message: 'User ID requis.'
+                message: 'Topics required'
             });
         }
 
@@ -165,12 +157,12 @@ app.post('/api/pref', (req, res) => {
             : preferences;
 
         db.prepare(
-            'INSERT INTO preferences (user_id, preferences) VALUES (?, ?)'
-        ).run(user_id, preferencesString);
+            'INSERT INTO preferences (preferences) VALUES (?)'
+        ).run(preferencesString);
 
         return res.json({
             success: true,
-            message: "Inscription réussie."
+            message: "Success"
         });
 
     } catch (error) {
@@ -1090,8 +1082,6 @@ app.post('/api/saved/search', (req, res) => {
             ORDER BY saved_at DESC
         `).all(searchPattern, searchPattern, searchPattern);
 
-        console.log(`Found ${rows.length} saved search results for user ${user_id}, term: ${searchTerm}`);
-
         return res.json({
             success: true,
             results: rows,
@@ -1137,14 +1127,33 @@ app.post('/api/history/search', (req, res) => {
             ORDER BY read_at DESC
         `).all(searchPattern, searchPattern, searchPattern);
 
-        console.log(`Found ${rows.length} history search results for user ${user_id}, term: ${searchTerm}`);
-
         return res.json({
             success: true,
             results: rows,
             searchTerm: searchTerm
         });
 
+    } catch (error) {
+        console.error('Error during history search:', error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Internal server error."
+        });
+    }
+});
+
+//checking for preferences upon opening the app
+app.get('/api/user-exist', (req, res) => {
+    try {
+        const rows = db.prepare(`
+            SELECT count(*) AS pref FROM preferences
+        `).get();
+
+        return res.json({
+            success: rows.pref > 0
+        });
+        
     } catch (error) {
         console.error('Error during history search:', error);
 

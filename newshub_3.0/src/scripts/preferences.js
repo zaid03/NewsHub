@@ -90,14 +90,6 @@ let finalUserId = new URLSearchParams(window.location.search).get('user_id');
 console.log("Final User ID from URL:", finalUserId);
 
 submitButton.addEventListener('click', async function () {
-
-    if (!finalUserId) {
-        console.error("User ID not found.");
-        selectionInfo.textContent = "Connection error, Please try Reconnecting";
-        selectionInfo.style.color = "red";
-        return;
-    }
-
     const selectedCards = document.querySelectorAll('.card.selected');
     const selectedTopics = Array.from(selectedCards).map(card => {
         const titleElement = card.querySelector('.card-title');
@@ -118,7 +110,6 @@ submitButton.addEventListener('click', async function () {
                 'Content-Type': 'application/json',
             },
             body: JSON.stringify({
-                user_id: finalUserId,
                 preferences: selectedTopics,
             }),
         });
@@ -129,7 +120,7 @@ submitButton.addEventListener('click', async function () {
         if (data.success) {
             console.log("Preferences saved successfully!");
             const { ipcRenderer } = require('electron');
-            ipcRenderer.send('navigate-to', './src/components/login.html');
+            ipcRenderer.send('navigate-to', 'index.html');
         } else {
             selectionInfo.textContent = data.message || "Error";
             selectionInfo.style.color = "red";

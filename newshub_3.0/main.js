@@ -1,4 +1,7 @@
 const { app, BrowserWindow, ipcMain } = require("electron"); 
+const path = require('path');
+
+const DB_PATH = path.resolve(__dirname, '../../database/newshub.db');
 
 function createWindow() {
   let mainWindow = new BrowserWindow({
@@ -15,17 +18,26 @@ function createWindow() {
 
   mainWindow.on("ready-to-show", mainWindow.show);
   mainWindow.maximize();
-  mainWindow.loadFile("./src/index.html");
+
+  fetch('http://localhost:3000/api/user-exist').then(res => res.json()).then(data => {
+    if (!data.success) {
+      mainWindow.loadFile("./src/components/preference.html");
+    } else {
+      mainWindow.loadFile("./src/index.html");
+    }
+  }).catch(error => {
+      console.error("Error checking preferences:", error);
+  });
+  
 
   mainWindow.on("closed", () => {
     mainWindow = null;
   });
 }
 
-// IPC handler - now ipcMain is properly imported
-ipcMain.on('navigate-to', (event, path) => {
+ipcMain.on('navigate-to', (event, file) => {
     const webContents = event.sender;
-    webContents.loadFile(path);
+    webContents.loadFile(path.join(__dirname, 'src', file));
 });
 
 app.whenReady().then(() => {
