@@ -1,22 +1,22 @@
 const cardData = [
-    { id: 1, title: "General", Image: "../assets/preferences/generale.jpg"},
-    { id: 2, title: "International", Image: "../assets/preferences/internationale.jpg"},
-    { id: 3, title: "Local", Image: "../assets/preferences/locale.jpg"},
-    { id: 4, title: "Politics", Image: "../assets/preferences/politique.jpg"},
-    { id: 5, title: "Business & Business & Finance", Image: "../assets/preferences/economie.jpg"},
-    { id: 6, title: "Tech & Innovation", Image: "../assets/preferences/technologie.jpg"},
-    { id: 7, title: "Health", Image: "../assets/preferences/sante.jpg"},
-    { id: 8, title: "Earth & Universe", Image: "../assets/preferences/Astronomie.jpg"},
-    { id: 9, title: "Fashion", Image: "../assets/preferences/La_mode.jpg"},
-    { id: 10, title: "Food", Image: "../assets/preferences/Nourriture.jpg"},
-    { id: 11, title: "Travel", Image: "../assets/preferences/travel.jpg"},
-    { id: 12, title: "Sports", Image: "../assets/preferences/Football.jpg"},
-    { id: 12, title: "Gaming", Image: "../assets/preferences/Gaming.jpg"},
-    { id: 13, title: "Real Estate", Image: "../assets/preferences/Logement.jpg"},
-    { id: 14, title: "Middle East", Image: "../assets/preferences/Moyen-Orient.jpg"},
-    { id: 15, title: "Africa", Image: "../assets/preferences/Afrique.jpg"},
-    { id: 16, title: "EU", Image: "../assets/preferences/Ue.jpg"},
-    { id: 17, title: "US", Image: "../assets/preferences/etat-unis.jpg"},
+    { id: 1, title: "General", Image: "../assets/preferences/generale.webp"},
+    { id: 2, title: "International", Image: "../assets/preferences/internationale.webp"},
+    { id: 3, title: "Local", Image: "../assets/preferences/locale.webp"},
+    { id: 4, title: "Politics", Image: "../assets/preferences/politique.webp"},
+    { id: 5, title: "Business & Business & Finance", Image: "../assets/preferences/economie.webp"},
+    { id: 6, title: "Tech & Innovation", Image: "../assets/preferences/technologie.webp"},
+    { id: 7, title: "Health", Image: "../assets/preferences/sante.webp"},
+    { id: 8, title: "Earth & Universe", Image: "../assets/preferences/Astronomie.webp"},
+    { id: 9, title: "Fashion", Image: "../assets/preferences/La_mode.webp"},
+    { id: 10, title: "Food", Image: "../assets/preferences/Nourriture.webp"},
+    { id: 11, title: "Travel", Image: "../assets/preferences/travel.webp"},
+    { id: 12, title: "Sports", Image: "../assets/preferences/Football.webp"},
+    { id: 12, title: "Gaming", Image: "../assets/preferences/Gaming.webp"},
+    { id: 13, title: "Real Estate", Image: "../assets/preferences/Logement.webp"},
+    { id: 14, title: "Middle East", Image: "../assets/preferences/Moyen-Orient.webp"},
+    { id: 15, title: "Africa", Image: "../assets/preferences/Afrique.webp"},
+    { id: 16, title: "EU", Image: "../assets/preferences/Ue.webp"},
+    { id: 17, title: "US", Image: "../assets/preferences/etat-unis.webp"},
 ];
 
 const cardContainer = document.getElementById('card-container');
@@ -33,8 +33,17 @@ function createCards() {
         cardCol.innerHTML = `
             <div class="card" data-id="${item.id}">
                 <div class="card-body">
-                    <h5 class="card-title text-center" style="color: #2c3e50;"> ${item.title}</h5>
-                    <img src="${item.Image}" class="card-img-top w-100" style="height: 350px;">
+                    <h5 
+                        class="card-title text-center" 
+                        style="color: #2c3e50;"
+                    >${item.title}</h5>
+                    <img 
+                        src="${item.Image}" 
+                        class="card-img-top w-100" 
+                        style="height: 350px;"
+                        loading="lazy"
+                        decoding="async"
+                    >
                 </div>
             </div>
         `;

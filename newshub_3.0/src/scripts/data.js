@@ -622,6 +622,7 @@ function selectsource(source) {
         console.log('Source news:', data.source);
         sessionStorage.setItem("selectedSource", JSON.stringify(data.source));
         window.location.hash = `#source=${encodeURIComponent(source)}`;
+        window.scrollTo(0, 0);
       } else {
         alert(data.message || 'No news found for this source.');
       }

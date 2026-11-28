@@ -36,8 +36,11 @@ function createWindow() {
 }
 
 ipcMain.on('navigate-to', (event, file) => {
-    const webContents = event.sender;
-    webContents.loadFile(path.join(__dirname, 'src', file));
+  const webContents = event.sender;
+
+  webContents.loadFile(path.join(__dirname, 'src', file)).then(() => {
+    webContents.executeJavaScript('window.scrollTo(0, 0)');
+  });
 });
 
 app.whenReady().then(() => {
