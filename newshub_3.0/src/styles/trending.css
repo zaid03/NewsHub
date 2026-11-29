@@ -19,6 +19,7 @@
 .news-time {color: #aaa; font-style: italic;}
 .trending-read-btn {text-decoration: none; background: linear-gradient(135deg, #50C9CE, #053d38); color: #fff; border: none; border-radius: 20px; padding: 10px 24px; font-size: 1rem; font-weight: 600; cursor: pointer; align-self: flex-start; transition: all 0.3s ease; font-family: "Noto Sans", sans-serif; text-transform: uppercase; letter-spacing: 0.5px;}
 .trending-read-btn:hover {background: linear-gradient(135deg, #053d38, #50C9CE); transform: translateY(-2px);}
+.no-trendingSecond {align-items: center; justify-content: center; display: flex; height: 90vh; font-size: 1rem; color: #1a1a1a; margin-bottom: 7px; font-weight: 600; letter-spacing: 0.5px; position: relative;}
 @media (max-width: 900px) {
   .trending-container {padding-top: 50px;}
   .trending-hero {flex-direction: column; align-items: flex-start; padding: 24px 20px; gap: 20px;}

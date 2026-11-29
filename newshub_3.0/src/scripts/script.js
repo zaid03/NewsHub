@@ -245,7 +245,12 @@ function setupArticleViewer() {
       e.preventDefault();
       console.log("Opening article:", url);
       webviewContainer.style.display = "block";
-      articleViewer.setAttribute("src", url);
+      articleViewer.setAttribute("src", "about:blank");
+
+      setTimeout(() => {
+        articleViewer.setAttribute("src", url);
+      }, 100);
+
       const center = document.querySelector(".center");
       const left = document.querySelector(".left");
       

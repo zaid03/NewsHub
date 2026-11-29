@@ -584,7 +584,6 @@ function rendernewsbycategory() {
       welcome.textContent = headerText; 
       container.appendChild(welcome);
     }
-    
   }
 
   if (!selected) {
@@ -633,20 +632,27 @@ function selectsource(source) {
     });
 }
 
-
-// trending cards data
 function loadTrendingNews() {
   fetch(`http://localhost:3000/api/trending-now`)
     .then(res => res.json())
     .then(data => {
-      const trending = data.trending || [];
-      renderTrendingNews(trending);
-      updateSaveButtons();
-    });
+    console.log("Trending API response:", data);
+    console.log("Trending articles:", data.trending);
+
+    const trending = data.trending || [];
+
+    if (trending.length === 0) {
+        console.log("No trending articles detected");
+        renderNoTopicsSecond();
+        return;
+    }
+
+    renderTrendingNews(trending);
+    updateSaveButtons();
+});
 }
 
 function renderTrendingNews(trending) {
-  // Hero section
   const heroSection = document.getElementById("trending-hero-section");
   heroSection.innerHTML = "";
   if (trending[0]) {
@@ -709,9 +715,23 @@ function renderTrendingNews(trending) {
   }
 }
 
-//function to check for saved articles
-function updateSaveButtons() {
+function renderNoTopicsSecond() {
+    const heroSection = document.getElementById("trending-hero-section");
+    const grid = document.getElementById("trending-grid");
+    const section = document.querySelector(".section-title");
 
+    heroSection.innerHTML = "";
+    grid.innerHTML = "";
+    section.innerHTML = "";
+
+    const message = document.createElement("div");
+    message.classList.add("no-trendingSecond");
+    message.textContent = "Nothing is trending for now";
+
+    grid.appendChild(message);
+}
+
+function updateSaveButtons() {
   fetch(`http://localhost:3000/api/saved/select`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -746,7 +766,6 @@ function updateSaveButtons() {
     });
 }
 
-// Load saved articles for the current user
 function loadSavedArticles() {
     console.log("Loading saved articles...");
     fetch('http://localhost:3000/api/saved/select', {
