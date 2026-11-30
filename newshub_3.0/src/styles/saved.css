@@ -1,8 +1,8 @@
-/* Saved Articles Page Styles */
 .saved-container {
     max-width: 1200px;
     margin: 0 auto;
     padding: 20px;
+    z-index: 1;
 }
 
 .saved-header {
@@ -71,34 +71,6 @@
     margin-bottom: 30px;
     gap: 20px;
 }
-
-/* .filter-tabs {
-    display: flex;
-    gap: 8px;
-} */
-
-/* .filter-tab {
-    background: #f8f9fa;
-    border: 1px solid #e0f7fa;
-    border-radius: 20px;
-    padding: 8px 16px;
-    color: #666;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    font-size: 0.9rem;
-    font-weight: 600;
-}
-
-.filter-tab:hover {
-    background: #e0f7fa;
-    color: #50C9CE;
-}
-
-.filter-tab.active {
-    background: #50C9CE;
-    color: white;
-    border-color: #50C9CE;
-} */
 
 .search-box {
     justify-items: center;
@@ -331,86 +303,6 @@
     background: linear-gradient(135deg, #053d38, #50C9CE);
     transform: translateY(-2px);
 }
-
-/* .card-meta {
-  display: flex;
-  justify-content: flex-start;
-  align-items: center;
-  margin-bottom: 12px;
-  border: 1px solid green !important;
-}
-
-.card-actions {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  z-index: 2;
-}
-
-.save-btn {
-  background: #f8f9fa;
-  border: 1px solid #e0f7fa;
-  border-radius: 50%;
-  width: 32px;
-  height: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  color: #50C9CE;
-  font-size: 14px;
-}
-
-.save-btn:hover {
-  background: #50C9CE;
-  color: white;
-  border-color: #50C9CE;
-  transform: scale(1.1);
-}
-
-.save-btn.saved {
-  background: #50C9CE;
-  color: white;
-  border-color: #50C9CE;
-}
-
-.save-btn.saved:hover {
-  background: #053d38;
-  border-color: #053d38;
-} */
-
-/* .follow-btn {
-  background: #053d38;
-  color: #fff;
-  border: none;
-  border-radius: 50%;
-  width: 32px;
-  height: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  font-size: 14px;
-  transition: all 0.3s ease;
-} */
-
-/* .follow-btn:hover {
-  background: #50C9CE;
-  transform: scale(1.1);
-}
-
-.follow-btn.following {
-  background: #28a745;
-}
-
-.follow-btn.following:hover {
-  background: #dc3545;
-}  */
-
 
 .search-feedback {
     background: #f8fafc;
