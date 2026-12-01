@@ -14,7 +14,6 @@ document.addEventListener("DOMContentLoaded", () => {
       .then(html => {
         
         headerPlaceholder.innerHTML = html;
-        // console.log("Sidebar loaded successfully");
         highlightActiveMenuItem();
         document.addEventListener("change", function(e) {
         if (e.target && e.target.id === "toggle-sidebar") {
@@ -45,7 +44,6 @@ document.addEventListener("DOMContentLoaded", () => {
       })
       .then(html => {
         trendingPlaceholder.innerHTML = html;
-        // console.log("Trending sidebar loaded successfully");
         setTimeout(setupArticleViewer, 0);
       })
       .catch(error => {
@@ -158,16 +156,13 @@ document.addEventListener("DOMContentLoaded", () => {
             loadContentDynimically();
         }, 100);
       }
-    }else if (page === "profile") {
-        if (typeof loadContentDynimically === "function") {
-        setTimeout(() => {
-            loadContentDynimically();
-        }, 100);
-      }
     }
     else if (page === "history" && typeof loadHistoryArticles === "function") {
       loadHistoryArticles();
+      setupSearchListeners();
       setTimeout(setupArticleViewer, 0);
+    } else if (page === "notification") {
+      pagePath = './components/notification.html';
     }
     }).catch(() => {
         contentDiv.innerHTML = "<h2>Page not found</h2>";
@@ -175,9 +170,6 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   loadContent();
   window.addEventListener("hashchange", loadContent);
-  window.addEventListener("DOMContentLoaded", loadContent);
-
-
 });
 
 // Function to handle opening the article in the webview

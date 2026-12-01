@@ -1119,7 +1119,7 @@ app.post('/api/history/search', (req, res) => {
         const rows = db.prepare(`
             SELECT *
             FROM history
-            AND (
+            WHERE (
                 category_name LIKE ?
                 OR title LIKE ?
                 OR source LIKE ?

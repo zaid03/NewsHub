@@ -209,26 +209,3 @@ function setupSearchListeners() {
         });
     }
 }
-
-// Load when page loads
-document.addEventListener("DOMContentLoaded", () => {
-    console.log("DOM loaded, checking hash:", window.location.hash);
-    if (window.location.hash === '#history') {
-        console.log("History page detected, loading articles");
-        loadHistoryArticles();
-        setupSearchListeners(); 
-    } else {
-        console.log("Not history page, hash is:", window.location.hash);
-    }
-});
-
-window.addEventListener('hashchange', () => {
-    if (window.location.hash === '#history') {
-        console.log("Hash changed to history, loading articles");
-        // Small delay to ensure DOM is ready
-        setTimeout(() => {
-            loadHistoryArticles();
-            setupSearchListeners(); 
-        }, 100);
-    }
-});

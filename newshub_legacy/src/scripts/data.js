@@ -841,7 +841,7 @@ function renderSavedArticles(articles) {
                     <p class="saved-card-summary">${article.summary || 'No summary available...'}</p>
                     <div class="saved-card-footer">
                         <span class="saved-source" onclick="selectsource('${article.source || 'Source'}')">${article.source || 'Unknown Source'}</span>
-                        <button class="read-btn article-link" href="${article.link}" target="_blank">Read Article</button>
+                        <button class="read-btn article-link" href="${article.link}" target="_blank" onClick="trackReadingHistory(${JSON.stringify(article).replace(/"/g, '&quot;')}); return true;">Read Article</button>
                     </div>
                 </div>
             </div>
@@ -1062,7 +1062,6 @@ function searchGeneralNews(searchTerm) {
     
     if (!searchTerm || searchTerm.trim() === '') {
         console.log("🔄 Empty search, loading original content");
-        // Load original content based on current page
         const hash = window.location.hash.replace('#', '') || 'main';
         if (hash === 'main') {
             loadMainNews();
@@ -1149,15 +1148,13 @@ function showMainSearchFeedback(resultCount, searchTerm) {
     }
 }
 
-// Clear search function for main pages
 function clearMainSearch() {
     console.log("🧹 Clearing main search");
     const searchInput = document.querySelector('.main-search-input');
     if (searchInput) {
-        searchInput.value = '';
+      searchInput.value = '';
     }
     
-    // Load original content based on current page
     const hash = window.location.hash.replace('#', '') || 'main';
     if (hash === 'main') {
         loadMainNews();
